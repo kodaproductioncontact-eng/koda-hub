@@ -182,7 +182,7 @@
   <nav class="shift shift-domaines" aria-label="Les trois sites">
     <a href="https://kodaprod.com" data-porte="0" style="--c:#3b82f6"><span>Portfolio<small>kodaprod.com</small><i class="fleche" aria-hidden="true">→</i></span></a>
     <a href="https://mariage.kodaprod.com" data-porte="1" style="--c:#e27da0"><span>Mariage<small>mariage.kodaprod.com</small><i class="fleche" aria-hidden="true">→</i></span></a>
-    <a href="https://kodaprod.online" data-porte="2" style="--c:#3fbf95"><span>Entreprises<small>kodaprod.online</small><i class="fleche" aria-hidden="true">→</i></span></a>
+    <a href="https://kodaprod.com/contact/" data-porte="2" style="--c:#3fbf95"><span>Entreprises<small>kodaprod.com/contact</small><i class="fleche" aria-hidden="true">→</i></span></a>
   </nav>
 
   <section>
@@ -228,9 +228,9 @@
 
   /* les portes : [arête, t0, t1, couleur, lumière, domaine] */
   const PORTES = [
-    { arete: surG, t0: .40, t1: .60, c: '#3b82f6', c2: '#1d4fb8', lum: '#cfe0ff', dom: '.com', url: 'https://kodaprod.com', dit: 'Faites comme chez vous.', dir: 6 },
-    { arete: surD, t0: .16, t1: .36, c: '#e27da0', c2: '#a8466b', lum: '#ffe3ee', dom: '.live', url: 'https://mariage.kodaprod.com', dit: 'Félicitations, au fait !', dir: 0 },
-    { arete: surD, t0: .60, t1: .80, c: '#3fbf95', c2: '#1f7d5f', lum: '#dcfff2', dom: '.online', url: 'https://kodaprod.online', dit: 'On parle de votre marque ?', dir: 0 },
+    { arete: surG, t0: .40, t1: .60, c: '#3b82f6', c2: '#1d4fb8', lum: '#cfe0ff', dom: '.com', adr: 'kodaprod.com', url: 'https://kodaprod.com', dit: 'Faites comme chez vous.', dir: 6 },
+    { arete: surD, t0: .16, t1: .36, c: '#e27da0', c2: '#a8466b', lum: '#ffe3ee', dom: 'mariage', adr: 'mariage.kodaprod.com', url: 'https://mariage.kodaprod.com', dit: 'Félicitations, au fait !', dir: 0 },
+    { arete: surD, t0: .60, t1: .80, c: '#3fbf95', c2: '#1f7d5f', lum: '#dcfff2', dom: 'contact', adr: 'kodaprod.com/contact', url: 'https://kodaprod.com/contact/', dit: 'On parle de votre marque ?', dir: 0 },
   ];
   const HP = 84;
   PORTES.forEach((p, k) => {
@@ -248,7 +248,8 @@
     const m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2 - HP - 14];
     const pente = (b[1] - a[1]) / (b[0] - a[0]);
     const plaque = el('g', { transform: `matrix(1 ${pente} 0 1 ${m[0]} ${m[1]})` }, g);
-    el('rect', { class: 'plaque-fond', x: -22, y: -9, width: 44, height: 14, fill: '#16161c', stroke: '#000', 'stroke-width': 1.5 }, plaque);
+    const lp = Math.max(44, p.dom.length * 6 + 12);
+    el('rect', { class: 'plaque-fond', x: -lp / 2, y: -9, width: lp, height: 14, fill: '#16161c', stroke: '#000', 'stroke-width': 1.5 }, plaque);
     el('text', { x: 0, y: 2, 'text-anchor': 'middle', 'font-family': 'JetBrains Mono', 'font-size': 9, fill: '#fff' }, plaque).textContent = p.dom;
     g.addEventListener('click', () => aller(k));
   });
@@ -297,7 +298,7 @@
       const b2 = [p.a[0] + (p.b[0] - p.a[0]) * l, p.a[1] + (p.b[1] - p.a[1]) * l];
       p.panneau.setAttribute('points', pts([p.a, b2, haut(b2, HP), haut(p.a, HP)]));
       if (u < 1) return requestAnimationFrame(anim);
-      Koda.partir(p.url, `https://<b>kodaprod${p.dom}</b>`);
+      Koda.partir(p.url, `https://<b>${p.adr}</b>`);
       p.fermer = () => { p.panneau.setAttribute('points', pts([p.a, p.b, haut(p.b, HP), haut(p.a, HP)])); };
     };
     requestAnimationFrame(anim);
