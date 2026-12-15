@@ -15,11 +15,11 @@
 ## Sites
 
 - [Portfolio](https://kodaprod.com/portfolio/) et pages métier : [mariage](https://kodaprod.com/mariage/), [immobilier](https://kodaprod.com/immobilier/), [concert](https://kodaprod.com/concert/), [culinaire](https://kodaprod.com/food/), [contact](https://kodaprod.com/contact/)
-- [Offres mariage 2027-2028](https://kodaprod.live/) : formules, films, options ([version texte](https://kodaprod.live/llms.txt))
+- [Offres mariage 2027-2028](https://mariage.kodaprod.com/) : formules, films, options ([version texte](https://mariage.kodaprod.com/llms.txt))
 - [Tarifs immobilier](https://kodaprod.space/tarifs/)
 - [Vidéo et drone](https://kodaprod.space/video/)
 
-## Mariage (résumé, détail sur kodaprod.live)
+## Mariage (résumé, détail sur mariage.kodaprod.com)
 
 - Cérémonie : 900 €, demi-journée jusqu'à 5 h, minimum 200 photos retouchées
 - Le Grand Jour : 1 800 €, journée complète d'environ 10 h, minimum 500 photos
