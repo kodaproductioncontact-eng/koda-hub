@@ -17,6 +17,7 @@
 - [Portfolio](https://kodaprod.com/portfolio/) et pages métier : [mariage](https://kodaprod.com/mariage/), [immobilier](https://kodaprod.com/immobilier/), [concert](https://kodaprod.com/concert/), [culinaire](https://kodaprod.com/food/), [contact](https://kodaprod.com/contact/)
 - [Offres mariage 2027-2028](https://mariage.kodaprod.com/) : formules, films, options ([version texte](https://mariage.kodaprod.com/llms.txt))
 - [Tarifs immobilier](https://kodaprod.space/tarifs/)
+- [Tarifs hôtels, maisons d'hôtes et locations saisonnières](https://kodaprod.space/tarifs/#hebergements) : location saisonnière 190 € par logement ; hôtel ou maison d'hôtes 450 € la demi-journée, 780 € la journée
 - [Vidéo et drone](https://kodaprod.space/video/)
 
 ## Mariage (résumé, détail sur mariage.kodaprod.com)
