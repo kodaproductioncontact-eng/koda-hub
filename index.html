@@ -30,7 +30,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="/accueil.css">
 <meta name="theme-color" content="#0A0A0B">
@@ -164,6 +164,32 @@
     .pied { grid-area: pied; text-align: left; }
   }
 
+
+  /* ── Les trois sites, piste Skiper 58 « Text roll navigation » (Erwan,
+     22-12-2026), sur les mesures de la démo : Inter 800 en capitales,
+     48 px, interligne 0,75, interlettrage -0,03 em, 6 px entre les lignes ;
+     au survol chaque lettre monte et sa copie arrive par-dessous en 300 ms,
+     les lettres du centre d'abord, +25 ms par lettre vers les bords.
+     Le survol éclaire toujours la porte et tourne Koda (classe .survol). ── */
+  .shift.shift-domaines { flex-direction: column; flex-wrap: nowrap; align-items: center; gap: 6px; }
+  .shift.shift-domaines a, .shift.shift-domaines a:hover, .shift.shift-domaines a.survol, .shift.shift-domaines a.choisi { background: transparent; border: 0; border-radius: 0; }
+  .shift.shift-domaines a > span, .shift.shift-domaines a:hover > span, .shift.shift-domaines a.survol > span, .shift.shift-domaines a.choisi > span {
+    display: flex; flex-direction: row; align-items: flex-end; gap: 12px; min-height: 0; padding: 0; border: 0; background: transparent; transform: none; color: #f2efe6; }
+  .shift.shift-domaines a > span small { font-family: 'JetBrains Mono', monospace; font-size: 11px; margin: 0 0 2px; opacity: .45; color: #f2efe6; transition: color .2s, opacity .2s; }
+  .shift.shift-domaines a:hover > span small, .shift.shift-domaines a.survol > span small, .shift.shift-domaines a.choisi > span small { color: var(--c); opacity: 1; }
+  .shift.shift-domaines .fleche { display: none; }
+  .roule { position: relative; display: block; overflow: hidden; font-family: Inter, sans-serif; font-weight: 800; font-size: 36px; line-height: .75; letter-spacing: -.03em; text-transform: uppercase; color: #f2efe6; }
+  .roule > span { display: block; }
+  .roule > .b { position: absolute; inset: 0; }
+  .roule .l { display: inline-block; transition: transform .3s cubic-bezier(.4,0,.2,1); transition-delay: var(--d, 0ms); }
+  .roule > .b .l { transform: translateY(100%); }
+  .shift-domaines a:hover .roule > .h .l, .shift-domaines a.survol .roule > .h .l, .shift-domaines a:focus-visible .roule > .h .l { transform: translateY(-100%); }
+  .shift-domaines a:hover .roule > .b .l, .shift-domaines a.survol .roule > .b .l, .shift-domaines a:focus-visible .roule > .b .l { transform: translateY(0); }
+  @media (min-width: 900px) {
+    .shift.shift-domaines { align-items: flex-start; gap: 6px; }
+    .roule { font-size: 48px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .roule .l { transition: none; } }
 </style>
 </head>
 <body><div id="nl-badge-frame" hidden></div><style>#nl-badge-frame{display:none!important}</style>
@@ -307,6 +333,19 @@
   };
   /* Shift Tabs (Animata, les onglets de kodaprod.com) : l'onglet touché se marque,
      puis Koda marche jusqu'à la porte, ou le lien part. */
+  // Skiper 58 : le mot de chaque site devient deux rangées de lettres qui roulent
+  document.querySelectorAll('.shift-domaines a > span').forEach((sp) => {
+    const n = sp.firstChild;
+    if (!n || n.nodeType !== 3) return;
+    const mot = n.textContent.trim();
+    const centre = (mot.length - 1) / 2;
+    const rangee = () => [...mot].map((c, i) => `<span class="l" style="--d:${Math.abs(i - centre) * 25}ms">${c === ' ' ? '&nbsp;' : c}</span>`).join('');
+    const r = document.createElement('span');
+    r.className = 'roule';
+    r.innerHTML = `<span class="h">${rangee()}</span><span class="b" aria-hidden="true">${rangee()}</span>`;
+    r.setAttribute('aria-label', mot);
+    sp.replaceChild(r, n);
+  });
   const domaines = [...document.querySelectorAll('.shift-domaines a')];
   domaines.forEach((a) => a.addEventListener('click', (e) => {
     e.preventDefault();
