@@ -1,0 +1,136 @@
+/* ═══ La famille Koda (22-12-2026) ═══════════════════════════════════
+   Même allure sur tous les sites que sur kodaprod.com : fond noir, bleu
+   #3b82f6, barre flottante en verre liquide avec MENU (Skiper 13 refait),
+   panneau aux capitales bleues, pied de page avec l'adresse et « Koda© ».
+   Un seul fichier, copié à l'identique sur chaque site.
+   Il ne change aucun texte : il habille. */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+html[data-famille] {
+  --kf-bleu: #3b82f6;
+  --kf-fond: #09090b;
+  --kf-texte: #ece8dd;
+  --kf-police: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Helvetica Neue', system-ui, sans-serif;
+  --kf-verre: linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,.05)), rgba(26,26,30,.38);
+  --kf-verre-ombre: inset 0 1px 0 rgba(255,255,255,.38), inset 0 -1px 0 rgba(255,255,255,.06), inset 0 0 0 1px rgba(255,255,255,.12), 0 12px 32px -12px rgba(0,0,0,.55);
+  /* les variables Dolly des sites, ramenées à la famille */
+  --bg: var(--kf-fond); --bg-deep: #050506; --surface: #141416; --surface-2: #18181b; /* opaques : une fenêtre (devis) ne laisse pas voir la page */
+  --ink: #ffffff; --ink-2: rgba(255,255,255,.88); --muted: rgba(255,255,255,.66); --faint: rgba(255,255,255,.5);
+  --hair: rgba(255,255,255,.08); --hair-2: rgba(255,255,255,.14); --hair-strong: rgba(255,255,255,.24);
+  --glass: rgba(20,20,22,.72); --glass-2: rgba(20,20,22,.88); --glass-border: rgba(255,255,255,.12);
+  --shadow-sm: none; --shadow-md: none; --shadow-lg: 0 30px 80px -30px rgba(0,0,0,.9);
+  --accent-blue: var(--kf-bleu); --accent-blue-soft: rgba(59,130,246,.14);
+  --blob-opacity: 0;
+  --mono: var(--kf-police);
+  --sans: var(--kf-police);
+  color-scheme: dark;
+}
+html[data-famille] body { background: var(--kf-fond); color: var(--kf-texte); padding-top: 112px; }
+html[data-famille] body::before, html[data-famille] body::after, html[data-famille] .blob-3 { display: none; }
+html[data-famille] ::selection { background: var(--kf-bleu); color: #fff; }
+/* ce que la barre remplace : le bouton jour / nuit et le petit retour */
+html[data-famille] .theme-fab, html[data-famille] .v-back { display: none !important; }
+
+/* ── Le jour : même famille, fond clair (la barre reste en verre sombre, comme sur kodaprod.com) ── */
+html[data-famille][data-jour] {
+  --kf-fond: #f4f4f6; --kf-texte: #0a0a0b; --kf-mot: rgba(10,10,11,.06);
+  --bg: #f4f4f6; --bg-deep: #ececef; --surface: #ffffff; --surface-2: #f8f8fa;
+  --ink: #0a0a0b; --ink-2: #2a2a2e; --muted: #5f5f66; --faint: #85858c;
+  --hair: rgba(10,10,11,.08); --hair-2: rgba(10,10,11,.14); --hair-strong: rgba(10,10,11,.22);
+  --glass: rgba(255,255,255,.72); --glass-2: rgba(255,255,255,.88); --glass-border: rgba(10,10,11,.08);
+  --shadow-sm: 0 1px 2px rgba(10,10,11,.06); --shadow-md: 0 4px 16px -6px rgba(10,10,11,.12); --shadow-lg: 0 30px 80px -30px rgba(10,10,11,.35);
+  color-scheme: light;
+}
+.kf-jour { display: grid; grid-template-columns: 1fr 1fr; padding: 4px; }
+.kf-jour button { height: 36px; border: 0; background: none; cursor: pointer; border-radius: 10px; font: 700 11px/1 var(--kf-police); text-transform: uppercase; letter-spacing: .02em; color: rgba(255,255,255,.6); transition: color .2s; }
+.kf-jour button[aria-pressed="true"] { color: var(--kf-bleu); }
+.kf-jour button:hover { color: #fff; }
+
+/* ── La barre ─────────────────────────────────────────────────────── */
+.kf-barre { position: fixed; inset: 16px 0 auto; z-index: 1000; display: flex; justify-content: center; padding: 0 16px; pointer-events: none; font-family: var(--kf-police); }
+.kf-col { position: relative; z-index: 1; width: min(408px, 100%); display: flex; flex-direction: column; gap: 8px; }
+.kf-nav { pointer-events: auto; height: 62px; display: flex; align-items: center; justify-content: space-between; padding: 0 16px 0 28px; border-radius: 16px; color: #fff;
+  background: var(--kf-verre); backdrop-filter: blur(22px) saturate(180%); -webkit-backdrop-filter: blur(22px) saturate(180%); box-shadow: var(--kf-verre-ombre); }
+.kf-logo { display: flex; align-items: center; height: 44px; }
+.kf-logo span { display: block; width: 64px; height: 26px; background: #fff;
+  -webkit-mask: url(/famille/koda-logo.png) left center / contain no-repeat; mask: url(/famille/koda-logo.png) left center / contain no-repeat; }
+.kf-menu { height: 44px; padding: 0 12px; display: flex; align-items: center; overflow: hidden; background: none; border: 0; color: #fff; cursor: pointer;
+  font: 700 14px/1 var(--kf-police); letter-spacing: -.02em; text-transform: uppercase; }
+.kf-menu b { display: block; font-weight: 700; transition: transform .25s cubic-bezier(.76,0,.24,1); }
+.kf-voile { position: fixed; inset: 0; z-index: 0; background: rgba(0,0,0,.7); opacity: 0; pointer-events: none; transition: opacity .3s; }
+.kf-ouvert .kf-voile { opacity: 1; pointer-events: auto; }
+.kf-panneau { pointer-events: auto; display: flex; flex-direction: column; gap: 8px; visibility: hidden; }
+.kf-ouvert .kf-panneau { visibility: visible; }
+.kf-grand { height: min(56vh, 460px); display: flex; align-items: center; justify-content: center; border-radius: 16px; background: rgba(18,18,18,.8);
+  backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); clip-path: inset(0 0 100% 0 round 16px); transition: clip-path .55s cubic-bezier(.76,0,.24,1); }
+.kf-ouvert .kf-grand { clip-path: inset(0 0 0% 0 round 16px); }
+.kf-grand ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: center; }
+.kf-grand li { opacity: 0; transform: translateY(14px); transition: opacity .4s, transform .5s cubic-bezier(.2,.8,.2,1); }
+.kf-ouvert .kf-grand li { opacity: 1; transform: none; }
+.kf-grand a { position: relative; display: block; color: var(--kf-bleu); text-decoration: none; text-transform: uppercase; font: 800 min(34px, 8.4vw)/.86 Inter, var(--kf-police); letter-spacing: -.045em; transition: opacity .2s; }
+.kf-grand a:hover { opacity: .7; }
+.kf-grand sup { position: absolute; left: 100%; top: 0; margin-left: 4px; white-space: nowrap; font: 700 10px/1 var(--kf-police); letter-spacing: -.02em; text-transform: none; }
+.kf-petit { display: flex; justify-content: space-between; gap: 12px; padding: 12px 16px; border-radius: 16px; background: rgba(18,18,18,.8); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); font: 11px/1.3 var(--kf-police); color: rgba(255,255,255,.6);
+  opacity: 0; transform: translateY(-8px); transition: opacity .35s .2s, transform .45s .2s cubic-bezier(.2,.8,.2,1); }
+.kf-ouvert .kf-petit { opacity: 1; transform: none; }
+.kf-petit a { color: inherit; text-decoration: none; } .kf-petit a:hover { color: #fff; }
+
+/* ── Les pages de kodaprod.space (tarifs, vidéo) dans la famille ─────
+   Titre en grand comme sur kodaprod.com, petits textes remontés à 13 px
+   au moins (ils descendaient à 10 px), logo carré retiré : il est dans la barre. */
+html[data-famille] .hero-logo { display: none; }
+html[data-famille] .hero-name { font: 600 clamp(44px, 7vw, 96px)/.95 Inter, var(--kf-police); letter-spacing: -.05em; color: var(--ink); margin: 0; }
+html[data-famille] .hero-tagline { font-size: 17px; line-height: 1.6; max-width: 46ch; color: var(--ink-2); }
+html[data-famille] .t-label { font: 700 13px/1 var(--kf-police); letter-spacing: .02em; color: var(--faint); }
+html[data-famille] .t-badge { font: 700 11px/1 var(--kf-police); letter-spacing: .02em; padding: 6px 10px; }
+html[data-famille] .t-card, html[data-famille] .t-pack { border-radius: 18px; }
+html[data-famille] .t-for, html[data-famille] .t-row-desc, html[data-famille] .t-notes { font-size: 14px; }
+html[data-famille] .t-unit, html[data-famille] .t-pack-desc, html[data-famille] .link-meta { font-size: 13px; }
+html[data-famille] .t-price, html[data-famille] .t-pack-price { letter-spacing: -.04em; }
+
+/* ── L'accueil de kodaprod.space : le logo passe dans la barre, la ligne
+   SIRET dans le pied commun (mêmes mots), les petits textes remontent. */
+html[data-famille] .tete img { display: none; }
+html[data-famille] .tete { justify-content: center; text-align: center; }
+html[data-famille] .tete .surtitre { text-align: center; }
+html[data-famille] .page > .pied { display: none; }
+html[data-famille] .surtitre { font: 700 12px/1.5 var(--kf-police); letter-spacing: .08em; }
+html[data-famille] .shift-domaines small { font: 500 13px/1 var(--kf-police) !important; }
+
+/* ── Ce que la page apporte : devis, liens internes, langues ───────── */
+[data-kf-cache] { display: none !important; }
+/* le site mariage gardait une rangée de 60 px pour son ancienne barre : sans elle, tout remontait d'un cran */
+html[data-famille] .app:has(> [data-kf-cache]) { grid-template-rows: 1fr auto; }
+.kf-devis { margin-left: auto; margin-right: 4px; height: 36px; padding: 0 14px; display: inline-flex; align-items: center; border: 0; border-radius: 999px; cursor: pointer; text-decoration: none;
+  background: var(--kf-bleu); color: #fff; font: 600 13px/1 var(--kf-police); letter-spacing: -.01em; white-space: nowrap; transition: filter .2s; }
+.kf-devis:hover { filter: brightness(1.1); }
+.kf-liens { flex-direction: column; justify-content: flex-start; gap: 8px; }
+.kf-liens > span:first-child { font-weight: 700; text-transform: uppercase; letter-spacing: .04em; font-size: 10px; color: rgba(255,255,255,.45); }
+.kf-liens > span:last-child { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.kf-liens a { font-size: 14px; color: #fff; padding: 4px 0; }
+.kf-langues { justify-content: center; gap: 6px; }
+.kf-langues a { min-width: 40px; padding: 6px 8px; text-align: center; border-radius: 8px; font-weight: 700; font-size: 12px; }
+.kf-langues a[aria-current] { background: var(--kf-bleu); color: #fff; }
+@media (max-width: 380px) { .kf-nav { padding-left: 20px; } .kf-devis { padding: 0 10px; font-size: 12px; } }
+
+/* ── Le site mariage dans la famille ── */
+html[data-famille] .h1 { font-family: Inter, var(--kf-police); font-weight: 600; font-size: clamp(40px, 5.4vw, 76px); line-height: .98; letter-spacing: -.05em; }
+html[data-famille] .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .04em; }
+html[data-famille] .chip { font-size: 12px; height: 24px; }
+html[data-famille] .footer-inner { font-size: 13px; } html[data-famille] .footer-legal { font-size: 12px; }
+
+/* ── Le pied ──────────────────────────────────────────────────────── */
+.kf-pied { width: 100%; justify-self: stretch; align-self: end; margin-top: 112px; overflow: hidden; border-top: 1px solid var(--hair-2); font-family: var(--kf-police); }
+.kf-pied-grille { max-width: 1400px; margin: 0 auto; padding: 48px 20px 24px; display: grid; gap: 32px; font-size: 14px; line-height: 1.65; color: var(--muted); }
+.kf-pied address { font-style: normal; } .kf-pied strong { color: var(--kf-texte); font-weight: 600; }
+.kf-pied ul { list-style: none; margin: 0; padding: 0; }
+.kf-pied a { color: inherit; text-decoration: none; transition: color .15s; } .kf-pied a:hover { color: var(--ink); }
+.kf-siret { padding-top: 8px; font-size: 12px; color: var(--faint); }
+.kf-mot { margin: 0 0 -.12em; padding: 0 12px; text-align: center; white-space: nowrap; user-select: none; font: 600 clamp(96px, 26vw, 420px)/.8 Inter, var(--kf-police); letter-spacing: -.06em; color: var(--kf-mot, rgba(255,255,255,.07)); }
+@media (min-width: 640px) { .kf-pied-grille { grid-template-columns: repeat(3, 1fr); padding: 48px 40px 24px; } }
+@media (prefers-reduced-motion: reduce) { .kf-barre *, .kf-voile { transition: none !important; } }
+
+/* la carte « Rendez-vous en visio » du menu (23-12-2026) */
+.kf-rdv button { background: none; border: 0; padding: 0; font: 600 13px/1.3 var(--kf-police); color: var(--kf-bleu); cursor: pointer; text-align: left; }
+.kf-rdv button:hover { text-decoration: underline; text-underline-offset: 3px; }
+.kf-rdv button:focus-visible { outline: 2px solid var(--kf-bleu); outline-offset: 3px; border-radius: 4px; }

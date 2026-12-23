@@ -36,12 +36,12 @@ const partir = (url, libelle) => {
   const adresse = barre.querySelector('.adresse');
   adresse.innerHTML = '';
   barre.classList.add('visible');
-  taper(adresse, libelle, 28);
+  taper(adresse, libelle, 14);
   const demo = new URLSearchParams(location.search).has('demo');
   setTimeout(() => {
     if (demo) { barre.classList.remove('visible'); document.querySelectorAll('.ouverte').forEach((p) => p.classList.remove('ouverte')); return; }
     location.href = url;
-  }, 1300);
+  }, 550);
 };
 
 window.Koda = { salut, taper, partir };

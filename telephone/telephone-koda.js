@@ -154,7 +154,8 @@
   .widgets{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:22px}
   .widget{aspect-ratio:1;border-radius:20px;overflow:hidden;position:relative;box-shadow:0 2px 10px rgba(0,0,0,.18)}
   .w-lbl{display:block;text-align:center;font-size:11px;margin-top:5px;text-shadow:0 0 1px rgba(0,0,0,.35),0 1px 3px rgba(0,0,0,.55)}
-  .cal{background:#fff;color:#000;padding:13px 14px}
+  .cal{background:#fff;color:#000;padding:13px 14px;display:block;width:100%;border:0;text-align:left;font:inherit;cursor:pointer}
+  .cal .evt b{color:#007aff;font-weight:600}
   .cal .jour{font-size:11px;font-weight:600;color:#ff3b30;text-transform:uppercase;letter-spacing:.01em}
   .cal .num{font-size:40px;font-weight:300;line-height:1;margin-top:1px;letter-spacing:-.03em}
   .cal .evt{margin-top:7px;font-size:10.5px;color:#8e8e93;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.02em}
@@ -185,25 +186,28 @@
   .insta .tete b{font-size:20px;font-weight:700;letter-spacing:-.02em;display:flex;align-items:center;gap:4px}
   .insta .tete b svg{width:16px;height:16px}
   .insta .tete .cam{width:25px;height:25px}
-  /* le flux tient entre la barre d'état et les onglets : 300 × 533 sur un
-     écran de 650, soit exactement le 9:16 des vidéos ; rien n'est coupé */
-  .flux{position:absolute;inset:47px 0 70px;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;overscroll-behavior:contain}
+  /* Plein écran, comme Instagram (Erwan, 23-12-2026 : « ça doit dépasser en
+     bas du dock et au niveau de la batterie, Dynamic Island ; pas de bord
+     noir nord et sud ») : la vidéo passe sous la barre d'état et sous les
+     onglets flottants, recadrée (cover) au lieu d'être bordée de noir. */
+  .flux{position:absolute;inset:0;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;overscroll-behavior:contain}
   .flux::-webkit-scrollbar{display:none}
   .reel{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;background:#111;overflow:hidden}
-  .reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+  .reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+  .reel::before{content:"";position:absolute;inset:0 0 auto;height:120px;background:linear-gradient(rgba(0,0,0,.38),transparent);pointer-events:none;z-index:1}
   .reel::after{content:"";position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(transparent,rgba(0,0,0,.55));pointer-events:none}
   .reel .info{position:absolute;left:12px;right:62px;bottom:14px;z-index:2;font-size:13px}
   .reel .qui{display:flex;align-items:center;gap:8px;font-weight:600;font-size:13.5px}
   .reel .anneau{width:34px;height:34px;border-radius:50%;padding:2px;background:conic-gradient(from 200deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5,#feda75);flex:none}
   .reel .av{display:block;width:100%;height:100%;border-radius:50%;background:#fff center/70% no-repeat;border:2px solid #000}
   .reel .suivre{border:1px solid rgba(255,255,255,.55);border-radius:9px;padding:4px 11px;font-size:13px;font-weight:600;margin-left:4px}
-  .reel .info{bottom:26px}
+  .reel .info{bottom:84px}
   .reel h3{font-size:13.5px;font-weight:400;margin-top:9px;line-height:1.3}
   .reel .audio{display:flex;align-items:center;gap:5px;margin-top:8px;font-size:12px;opacity:.95}
   .reel .audio svg{width:11px;height:11px}
   .reel .col{position:absolute;right:8px;bottom:14px;z-index:2;display:flex;flex-direction:column;gap:17px;align-items:center;font-size:12px;font-weight:500}
   .reel .col a,.reel .col span{display:flex;flex-direction:column;align-items:center;gap:4px}
-  .reel .col{gap:20px;bottom:22px}
+  .reel .col{gap:20px;bottom:84px}
   .reel .col svg{width:26px;height:26px}
   .reel .col .aime.on svg{fill:#ff3040;stroke:#ff3040}
   .reel .col .garde.on svg{fill:#fff}
@@ -211,7 +215,7 @@
   .reel .etat-lecture svg{width:28px;height:28px}
   .reel .etat-lecture.on{opacity:1;transform:scale(1)}
   .reel.pause .etat-lecture{opacity:1;transform:scale(1)}
-  .reel .muet{position:absolute;right:12px;top:52px;z-index:4;width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,.45);display:grid;place-items:center}
+  .reel .muet{position:absolute;right:12px;top:100px;z-index:4;width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,.45);display:grid;place-items:center}
   .reel .muet svg{width:16px;height:16px}
   .reel .glisseur{position:absolute;left:12px;right:12px;bottom:0;height:18px;z-index:4;display:flex;align-items:flex-end;cursor:pointer;touch-action:none}
   .reel .glisseur .piste{position:relative;width:100%;height:2px;margin-bottom:6px;border-radius:2px;background:rgba(255,255,255,.35);transition:height .15s}
@@ -285,7 +289,12 @@
   /* 3D : la scène, le porteur (déplacer, agrandir), l'appareil (incliné) */
   .scene{display:flex;justify-content:center}
   .porteur{position:relative;display:flex;flex-direction:column;align-items:center;transform:translate(var(--x,0px),var(--y,0px)) scale(var(--s,1));transform-origin:50% 45%;transition:transform .3s cubic-bezier(.2,.9,.22,1)}
-  .porteur.glisse{transition:none}
+  .porteur.glisse,.porteur.ressort{transition:none}
+  /* Instagram au centre (Erwan, 23-12-2026) : un léger bokeh plein écran derrière
+     le téléphone ; les clics le traversent (un clic à côté repose toujours le téléphone) */
+  .voile{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .7s cubic-bezier(.22,.8,.3,1);background:radial-gradient(ellipse 70% 80% at 50% 50%,rgba(0,0,0,.06),rgba(0,0,0,.26));backdrop-filter:blur(5px) saturate(1.08);-webkit-backdrop-filter:blur(5px) saturate(1.08)}
+  .voile.on{opacity:1}
+  .scene{position:relative;z-index:1}
   :host([libre]) .appareil{cursor:grab}
   :host([libre]) .ecran{cursor:auto}
   /* la barre de réglages prend sa place sous l'appareil : l'écran se raccourcit d'autant */
@@ -374,7 +383,7 @@
       this.site = (local && this.getAttribute('site-local')) || a('site', 'https://kodaprod.com/');
       this.insta = a('instagram', 'koda.production');
       this.numero = a('numero', '06 25 88 90 88');
-      this.mail = a('mail', 'contact@kodaprod.com');
+      this.mail = a('mail', 'kodaproduction.contact@gmail.com');
       try { this.videos = JSON.parse(a('videos', '[]')); } catch { this.videos = []; }
       try { this.morceaux = JSON.parse(a('musique', '[]')); } catch { this.morceaux = []; }
       const apps = this.morceaux.length ? [...APPS, ['musique', 'Musique']] : APPS;
@@ -389,6 +398,7 @@
       const hote = (() => { try { return new URL(this.site, location.href).host.replace(/^www\./, ''); } catch { return 'kodaprod.com'; } })();
       const r = this.attachShadow({ mode: 'open' });
       r.innerHTML = `<style>${CSS}</style>
+      ${this.hasAttribute('centre-insta') ? '<div class="voile"></div>' : ''}
       <div class="scene"><div class="porteur">
       <div class="appareil">
         <span class="cote g" style="top:116px;height:30px"></span>
@@ -406,7 +416,7 @@
 
           <section class="vue accueil" data-vue="accueil">
             <div class="widgets">
-              <div><div class="widget cal"><div class="jour">${echappe(jour)}</div><div class="num">${maintenant.getDate()}</div><div class="evt">Koda Production<br>Photo et vidéo</div></div><span class="w-lbl">Calendrier</span></div>
+              <div><button class="widget cal" data-ouvre="rdv" aria-label="Prendre rendez-vous en visio avec Koda"><div class="jour">${echappe(jour)}</div><div class="num">${maintenant.getDate()}</div><div class="evt"><b>Visio · 30 min</b><br>Réserver un créneau</div></button><span class="w-lbl">Calendrier</span></div>
               <div><div class="widget photos" style="${this.videos[0]?.poster ? `background-image:url('${echappe(this.videos[0].poster)}')` : ''}"><span>Souvenirs</span></div><span class="w-lbl">Photos</span></div>
             </div>
             <div class="grille">${apps.map(([k, n]) => `<button class="app" data-ouvre="${k}" aria-label="${n}"><span class="ic">${ICONES[k]}</span>${n}</button>`).join('')}</div>
@@ -531,6 +541,8 @@
         const cible = e.target.closest('[data-ouvre]');
         if (!cible) return;
         e.preventDefault();
+        // le widget Calendrier : la réservation en visio, par-dessus la page (koda-rdv.js, 23-12)
+        if (cible.dataset.ouvre === 'rdv') { window.KodaRdv?.ouvrir(); return; }
         this.ouvrir(cible.dataset.ouvre, cible);
       });
       // appeler : l'écran d'appel, l'île en appel, et le vrai numéro composé
@@ -644,8 +656,9 @@
       // la taille de départ (attribut echelle), compacte et agréable ; c'est
       // aussi celle que « remettre au centre » retrouve
       const voulu = Math.max(0.6, Math.min(1.7, parseFloat(this.getAttribute('echelle')) || 1));
-      // l'appareil fait 674 px de haut (+ 62 px de réglages) : il doit tenir dans la fenêtre
-      const tient = () => Math.max(0.6, Math.min(voulu, (window.innerHeight - 40) / 736));
+      // l'appareil fait 674 px de haut : à l'ouverture il prend 62 % de la hauteur
+      // de la fenêtre, pas toute la fenêtre (Erwan, 22-12 : « trop gros à l'ouverture »)
+      const tient = () => Math.max(0.6, Math.min(voulu, window.innerHeight * 0.62 / 674));
       let depart = tient();
       const pos = this._pos = { x: 0, y: 0, s: depart };
       const p = this.porteur, taille = this.r.querySelector('.taille');
@@ -654,12 +667,20 @@
         taille.textContent = Math.round(pos.s * 100) + ' %';
       };
       // jamais plus petit que 60 % : en dessous, l'écran ne se lit plus
+      this._appliquer = appliquer;
       const echelle = (s) => { pos.s = Math.max(0.6, Math.min(1.7, Math.round(s * 100) / 100)); appliquer(); };
       this.centrer = () => { pos.x = 0; pos.y = 0; pos.s = depart; appliquer(); };
       appliquer();
-      window.addEventListener('resize', () => { const d = tient(); if (pos.s === depart && pos.x === 0 && pos.y === 0) { depart = d; pos.s = d; appliquer(); } else depart = d; });
+      window.addEventListener('resize', () => {
+        const d = tient(); if (pos.s === depart && pos.x === 0 && pos.y === 0) { depart = d; pos.s = d; appliquer(); } else depart = d;
+        // Instagram au centre : il reste au centre si la fenêtre change, tant qu'on ne l'a pas déplacé
+        if (this._avantInsta && !this._deplaceInsta) requestAnimationFrame(() => this.centreInsta(true));
+      });
       const glisser = (e) => {
         e.preventDefault();
+        // la main reprend le téléphone : le ressort s'arrête là où il est
+        cancelAnimationFrame(this._rafR); p.classList.remove('ressort'); this._vR = null;
+        if (this._avantInsta) this._deplaceInsta = true;
         const x0 = e.clientX - pos.x, y0 = e.clientY - pos.y;
         const cible = e.currentTarget; cible.setPointerCapture(e.pointerId);
         p.classList.add('glisse');
@@ -839,6 +860,60 @@
       this.etatIle(this._appelEnCours ? 'appel' : 'repos');
       if (nom === 'instagram') this.entrerInsta();
       else this.videosPause();
+      this.centreInsta(nom === 'instagram');
+    }
+
+    /* ── Instagram au centre (attribut centre-insta, Erwan 23-12-2026) ──
+       « quand le client clique sur Instagram, le téléphone se déplace vers
+       l'extrême centre de l'écran, un léger bokeh derrière qui prend tout
+       l'écran, et on peut toujours le bouger ». En quittant Instagram, il
+       retourne où il était, sauf si le visiteur l'a déplacé entre-temps. */
+    centreInsta(on) {
+      if (!this.hasAttribute('centre-insta') || !this._pos) return;
+      const voile = this.r.querySelector('.voile');
+      if (!on) {
+        voile.classList.remove('on');
+        if (this._avantInsta && !this._deplaceInsta) this.ressortVers(this._avantInsta.x, this._avantInsta.y);
+        this._avantInsta = null; this._deplaceInsta = false;
+        return;
+      }
+      voile.classList.add('on');
+      const viser = (essai) => {
+        const b = this.appareil.getBoundingClientRect();
+        // caché (téléphone posé) : on vise dès qu'il est à l'écran
+        if (!b.width) { if (essai < 60) requestAnimationFrame(() => viser(essai + 1)); return; }
+        if (!this._avantInsta) { this._avantInsta = { x: this._pos.x, y: this._pos.y }; this._deplaceInsta = false; }
+        if (this._deplaceInsta) return;
+        // le ressort en cours compte : on vise depuis la position affichée
+        const dx = innerWidth / 2 - (b.left + b.width / 2), dy = innerHeight / 2 - (b.top + b.height / 2);
+        this.ressortVers(this._pos.x + dx, this._pos.y + dy);
+      };
+      viser(0);
+    }
+
+    /* Un ressort doux (1,5 Hz, amorti 0,86 : à peine un rebond), pas une courbe CSS. */
+    ressortVers(x, y) {
+      const pos = this._pos, p = this.porteur;
+      cancelAnimationFrame(this._rafR);
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) { pos.x = x; pos.y = y; this._appliquer(); return; }
+      const w = 2 * Math.PI * 1.5, z = 0.86;
+      let vx = this._vR?.x || 0, vy = this._vR?.y || 0, t0 = performance.now();
+      p.classList.add('ressort');
+      const pas = (t) => {
+        const dt = Math.min(0.034, (t - t0) / 1000); t0 = t;
+        for (let i = 0; i < 4; i++) {
+          const h = dt / 4;
+          vx += (-w * w * (pos.x - x) - 2 * z * w * vx) * h; pos.x += vx * h;
+          vy += (-w * w * (pos.y - y) - 2 * z * w * vy) * h; pos.y += vy * h;
+        }
+        this._vR = { x: vx, y: vy };
+        if (Math.hypot(pos.x - x, pos.y - y) < 0.25 && Math.hypot(vx, vy) < 4) {
+          pos.x = x; pos.y = y; this._vR = null; this._appliquer(); p.classList.remove('ressort'); return;
+        }
+        this._appliquer();
+        this._rafR = requestAnimationFrame(pas);
+      };
+      this._rafR = requestAnimationFrame(pas);
     }
 
     /* ── Instagram ─────────────────────────────────────────────────── */
@@ -869,7 +944,11 @@
         // toucher la vidéo : pause / lecture, comme Instagram
         const etat = reel.querySelector('.etat-lecture');
         reel.addEventListener('click', (e) => {
-          if (e.target.closest('a,button,.glisseur')) return;
+          // le chemin du clic, relevé à l'envoi : le bouton son change son dessin pendant
+          // le clic, son icône n'est plus dans la page quand le clic arrive ici, et
+          // e.target.closest ne le retrouvait plus → la vidéo se mettait en pause
+          // (Erwan, 23-12-2026 : « activer le son ne doit pas mettre pause »)
+          if (e.composedPath().some((n) => n === reel ? false : n.matches?.('a,button,.glisseur'))) return;
           if (v.paused) { this.jouer(v); reel.classList.remove('pause'); etat.innerHTML = G.play; }
           else { v.pause(); this._pauseVolontaire = v; reel.classList.add('pause'); etat.innerHTML = G.play; }
         });
@@ -878,6 +957,8 @@
         muet.addEventListener('click', () => {
           v.muted = !v.muted;
           if (!v.muted) this.audio?.pause();
+          // le son d'Instagram s'allume : la page autour coupe sa musique (Erwan, 23-12 : « le juke-box doit s'éteindre »)
+          if (!v.muted) this.dispatchEvent(new CustomEvent('son-insta', { bubbles: true, composed: true }));
           muet.innerHTML = v.muted ? G.muet : G.sonOn;
           muet.setAttribute('aria-label', v.muted ? 'Activer le son' : 'Couper le son');
           if (v.paused) { this.jouer(v); reel.classList.remove('pause'); }
