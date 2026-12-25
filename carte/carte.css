@@ -1,0 +1,54 @@
+/* La carte de visite de Koda (24-12-2026) : même famille que la page contact (halo bleu, cartes 18 px, bleu #3b82f6).
+   Bascule 3D : 3d-card (Aceternity) ; QR : dual-disc-qr ; tous deux de la bibliothèque d'Erwan. */
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--kf-police);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.halo{position:absolute;inset:0 0 auto;height:680px;pointer-events:none;background:radial-gradient(760px 580px at 50% 100px,rgba(59,130,246,.2),rgba(59,130,246,.13) 40%,rgba(59,130,246,.05) 62%,transparent)}
+html[data-jour] .halo{opacity:.6}
+.page{position:relative;width:min(1000px,100%);margin:0 auto;padding:92px 16px 40px;display:grid;gap:10px}
+.socle{position:relative;perspective:1000px;z-index:2}
+.koda{position:absolute;left:28px;top:-87px;width:64px;height:110px;background:url(/rdv/koda-regard.png) -64px -110px;image-rendering:pixelated;pointer-events:none;z-index:3}
+.carte{position:relative;height:236px;transform-style:preserve-3d;cursor:pointer;transform:rotateX(var(--rx,0deg)) rotateY(calc(var(--ry,0deg) + var(--tour,0deg)));transition:transform .2s linear}
+.carte.tourne{transition:transform .75s cubic-bezier(.2,1.1,.3,1)}
+.face{position:absolute;inset:0;border-radius:24px;overflow:hidden;color:#fff;-webkit-backface-visibility:hidden;backface-visibility:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.34),inset 0 0 0 1px rgba(255,255,255,.12),0 30px 60px -28px rgba(0,0,0,.9)}
+.devant{padding:22px 20px 14px 22px;display:flex;flex-direction:column;background:radial-gradient(120% 140% at 100% 0,#3b82f6 0,#1d4fb8 30%,#12295c 58%,#0b1326 100%)}
+.dos{transform:rotateY(180deg);background:#fff;color:#0a0a0b;display:flex;align-items:center;gap:18px;padding:20px;box-shadow:0 30px 60px -28px rgba(0,0,0,.9)}
+.mot{position:absolute;right:-8px;bottom:-.2em;margin:0;font:600 118px/.8 Inter,sans-serif;letter-spacing:-.06em;color:rgba(255,255,255,.07);pointer-events:none;white-space:nowrap}
+.haut{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;position:relative}
+h1{margin:0;font:600 34px/1 Inter,sans-serif;letter-spacing:-.05em;padding-top:4px;white-space:nowrap}
+.metier{position:relative;margin:4px 0 0;font-size:15px;color:rgba(255,255,255,.82)}
+.rond{width:44px;height:44px;flex:none;margin:-6px -4px 0 0;border:0;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.14);color:inherit;cursor:pointer;transition:background .2s}
+.rond:hover{background:rgba(255,255,255,.24)}
+.dos .rond{position:absolute;right:16px;top:18px;background:#f0f0f3}.dos .rond:hover{background:#e4e4e8}
+.rond svg,.coord svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.coord{position:relative;list-style:none;margin:auto 0 0;padding:0}
+.coord a{display:flex;align-items:center;gap:12px;height:44px;width:fit-content;max-width:100%;color:#fff;text-decoration:none;font-size:15px;font-weight:500;letter-spacing:-.01em;white-space:nowrap}
+.coord li+li{margin-top:-6px}
+.coord svg{width:18px;height:18px;flex:none;opacity:.8}
+.coord a:hover{text-decoration:underline;text-underline-offset:3px}
+.qr{width:196px;height:196px;flex:none}.qr img{display:block;width:100%;height:100%}
+.montre .qr img{animation:qr .9s .25s cubic-bezier(.2,.8,.2,1) backwards}
+/* Une seule face visible, changée à mi-tour : ne dépend pas de backface-visibility */
+.dos,.montre .devant{visibility:hidden}.montre .dos,.devant{visibility:visible}
+.face{transition:visibility 0s .19s}
+@keyframes qr{from{clip-path:polygon(0 0,0 0,0 0)}to{clip-path:polygon(0 0,200% 0,0 200%)}}
+.dit{align-self:flex-end;min-width:0;padding-bottom:4px}.dit b{display:block;font:600 21px/1.1 Inter,sans-serif;letter-spacing:-.04em}.dit span{display:block;margin-top:6px;font-size:13px;color:#5f5f66;overflow-wrap:anywhere}
+.actions{display:grid;grid-template-columns:1.55fr 1fr;gap:10px;margin-top:10px}
+.action{height:52px;border:0;border-radius:26px;display:grid;place-items:center;font:600 16px/1 var(--kf-police);letter-spacing:-.01em;text-decoration:none;cursor:pointer;color:#fff;transition:filter .2s,scale .2s}
+.action:hover{filter:brightness(1.12)}.action:active{scale:.97}
+.plein{background:#2E6BFF}.verre{background:var(--kf-verre);box-shadow:var(--kf-verre-ombre)}
+html[data-jour] .verre{background:#fff;color:#0a0a0b;box-shadow:0 0 0 1px rgba(10,10,11,.1)}
+.avis{position:fixed;left:50%;bottom:24px;translate:-50% 0;margin:0;padding:14px 20px;border-radius:26px;background:#fff;color:#0a0a0b;font-size:15px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .25s;z-index:50;white-space:nowrap}
+.avis.vu{opacity:1}
+.liens{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-content:start}
+.liens a{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:84px;padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.045);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);color:#fff;text-decoration:none;font-size:16px;font-weight:600;letter-spacing:-.02em;transition:background .2s}
+html[data-jour] .liens a{background:#fff;color:#0a0a0b;box-shadow:inset 0 0 0 1px rgba(10,10,11,.07)}
+.liens a:hover{background:rgba(59,130,246,.16)}html[data-jour] .liens a:hover{background:#e8f0fe}
+.liens small{display:block;margin-bottom:6px;font-size:13px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;color:#3b82f6}
+html[data-jour] .liens small{color:#1d5bd8}
+.liens i{font-style:normal;color:var(--faint);transition:translate .2s}.liens a:hover i{translate:3px 0}
+a:focus-visible,button:focus-visible{outline:2px solid #8bb4ff;outline-offset:3px}
+@media(max-width:350px){h1{font-size:28px}.coord a{font-size:13px}.dos{gap:12px;padding:20px 14px}.qr{width:164px;height:164px}.dit b{font-size:17px}.action{font-size:14px}}
+@media(max-width:899px){.dos{gap:14px;padding:20px 16px}.qr{width:min(196px,calc(100vw - 180px));height:auto;aspect-ratio:1}.dit b{font-size:18px}}
+@media(max-width:350px){.dos{gap:10px;padding:20px 12px}.qr{width:152px}.dit b{font-size:15.5px}.dit span{font-size:12px}.liens a{padding:14px 12px}.liens small{font-size:11.5px;letter-spacing:0;white-space:nowrap}}
+@media(min-width:900px){.page{grid-template-columns:440px 1fr;gap:28px;padding-top:128px;align-items:start}.carte{height:277px}.devant{padding:28px 24px 18px 28px}h1{font-size:42px}.metier{font-size:17px}.coord a{font-size:16px}.mot{font-size:150px}.dos{padding:28px}.qr{width:221px;height:221px}.liens a{min-height:110px;padding:20px}.liens{gap:10px}}
+@media(prefers-reduced-motion:reduce){.carte,.carte.tourne{transition:none}.montre .qr img{animation:none}.face{transition:none}}

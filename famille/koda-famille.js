@@ -29,7 +29,8 @@
   // Rendez-vous en visio (23-12-2026) : le module partagé, posé à côté de ce fichier
   if (moi && moi.src && !window.KodaRdv) {
     var rdv = document.createElement('script');
-    rdv.src = new URL('koda-rdv.js', moi.src).href; rdv.defer = true;
+    window.KODA_RDV_API = 'https://script.google.com/macros/s/AKfycbyoZdpawyIB3-s5Z3nH8tgjg0pfO27P0dgRYwudBQ_k4Iewxrk5oNrU1WFKwQioJJ45qQ/exec';
+    rdv.src = '/rdv/koda-rdv.js'; rdv.defer = true;
     document.head.appendChild(rdv);
   }
   var ENTREES = [
@@ -111,6 +112,7 @@
     };
     btn.addEventListener('click', function () { ouvrir(!d.classList.contains('kf-ouvert')); });
     voile.addEventListener('click', function () { ouvrir(false); });
+    d.querySelector('.kf-rdv button').addEventListener('click', function () { ouvrir(false); });   // l'île prend la place du menu
     d.querySelectorAll('.kf-liens a').forEach(function (a) { a.addEventListener('click', function () { ouvrir(false); }); });
     d.querySelectorAll('.kf-jour button').forEach(function (b) {
       b.addEventListener('click', function () { heure(b.dataset.h); try { localStorage.setItem('koda-theme', b.dataset.h === 'jour' ? 'light' : 'dark'); } catch (x) {} });

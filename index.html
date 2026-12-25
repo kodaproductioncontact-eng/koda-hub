@@ -305,6 +305,12 @@
   let pos = [185, 262];
   const placer = ([x, y]) => { koda.style.left = (x / 360 * 100) + '%'; koda.style.top = (y / 340 * 100) + '%'; };
   placer(pos);
+  // Rendez-vous : Koda quitte la pièce, saute sur l'île, puis rentre (un seul Koda à l'écran, comme sur kodaprod.com)
+  addEventListener('koda-rdv', (e) => {
+    const d = e.detail, r = img.getBoundingClientRect();
+    d.place = { x: r.left, y: r.top, h: r.height };
+    if (d.sorti !== undefined) for (const x of [koda, document.getElementById('bulle')]) x.style.visibility = d.sorti ? 'hidden' : '';
+  });
   let occupe = false;
   const aller = (k) => {
     if (occupe) return; occupe = true;
